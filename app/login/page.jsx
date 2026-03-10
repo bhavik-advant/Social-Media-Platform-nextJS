@@ -21,8 +21,6 @@ export default function LoginPage() {
             email,
             password
         })
-        // redirect("/login")
-
     }
     return (
         <div className="p-40 ">

@@ -23,8 +23,6 @@ export default function RegisterPage(){
             username,
             password
         })
-        redirect("/login")
-
     }
     return (
         <div className="p-40 ">

@@ -18,11 +18,11 @@ export async function POST(req) {
     const validPassword = await bcrypt.compare(password, user.passwordHash);
 
     if (!validPassword) {
-        return NextResponse.json({ error: "Invalid Password" })
+        return NextResponse.json({ error: "Invalid Password" }, { status: 401 })
     }
 
     const token = jwtToken(user);
-    const response = NextResponse.json({ message: "login successful" }, { status: 201 })
+    const response = NextResponse.json({ message: "login successful" })
 
     response.cookies.set("token", token, {
         httpOnly: true,

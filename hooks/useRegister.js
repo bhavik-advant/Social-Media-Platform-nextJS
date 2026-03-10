@@ -1,6 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 export default function useRegister() {
+
+    const router = useRouter();
 
     return useMutation({
         mutationFn : async (data) => {
@@ -15,6 +18,9 @@ export default function useRegister() {
                 throw new Error("Registration failed")
             }
             return response.json();
+        },
+        onSuccess: () => {
+            router.push("/login")
         }
     })
 }
